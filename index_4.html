@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Sucheta V. Kolekar — AI for health, assistive systems and learning</title>
+<meta name="description" content="Professor of AI and Machine Learning at the School of Technology and Research, Dnyaan Prasad Global University, Pune. Sensor-based early detection, assistive systems and adaptive learning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#161230;
+  --ink-2:#221B47;
+  --indigo:#3D2C7D;
+  --iris:#7D6BD4;
+  --gold:#C9A227;
+  --gold-dim:#9E7F1D;
+  --paper:#F7F6FA;
+  --paper-2:#EFEDF6;
+  --slate:#4A4560;
+  --slate-dim:#6F6989;
+  --line:#DFDAEE;
+  --line-dark:#332A5E;
+  --wrap:1120px;
+
+  /* TEXT SIZE DIAL — raise this one number to enlarge every bit of text
+     on the page at once. 1 = as designed, 1.1 = 10% bigger, 1.25 = 25% bigger. */
+  --scale:1;
+
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--slate);
+  font-family:var(--sans);font-weight:400;font-size:calc((17px) * var(--scale));line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:var(--serif);color:var(--ink);font-weight:400;margin:0;line-height:1.12}
+a{color:var(--indigo)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+
+/* ---------- eyebrow / labels ---------- */
+.eyebrow{
+  font-family:var(--mono);font-size:calc((11px) * var(--scale));letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold-dim);font-weight:500;margin:0 0 18px;
+}
+.eyebrow.on-ink{color:var(--gold)}
+
+/* ---------- nav ---------- */
+nav{
+  position:sticky;top:0;z-index:50;background:rgba(22,18,48,.92);
+  backdrop-filter:saturate(150%) blur(10px);border-bottom:1px solid var(--line-dark);
+}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:24px}
+.mark{
+  font-family:var(--mono);font-size:calc((12px) * var(--scale));letter-spacing:.2em;color:#fff;
+  text-decoration:none;white-space:nowrap;
+}
+.mark span{color:var(--gold)}
+.navlinks{display:flex;gap:26px;flex-wrap:wrap}
+.navlinks a{
+  font-family:var(--mono);font-size:calc((11.5px) * var(--scale));letter-spacing:.1em;text-transform:uppercase;
+  color:#B9B1DA;text-decoration:none;padding:4px 0;border-bottom:1px solid transparent;
+}
+.navlinks a:hover,.navlinks a:focus-visible{color:#fff;border-bottom-color:var(--gold)}
+
+/* ---------- hero ---------- */
+.hero{background:var(--ink);color:#D9D3EF;position:relative;overflow:hidden;padding:86px 0 0}
+.hero-grid{display:grid;grid-template-columns:1fr 215px;gap:64px;align-items:start}
+.hero h1{
+  color:#fff;font-size:calc((clamp(46px,7.4vw,88px)) * var(--scale));letter-spacing:-.022em;
+  font-variation-settings:"SOFT" 18,"WONK" 1;margin:0 0 26px;
+}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.lede{font-size:calc((clamp(18px,2.1vw,22px)) * var(--scale));line-height:1.55;color:#C6BFE6;max-width:52ch;margin:0 0 20px}
+.lede-2{font-size:calc((16px) * var(--scale));color:#9C94C4;max-width:58ch;margin:0}
+.portrait{
+  width:100%;border-radius:3px;display:block;filter:grayscale(.15) contrast(1.03);
+  border:1px solid var(--line-dark);
+}
+.portrait-cap{
+  font-family:var(--mono);font-size:calc((11.5px) * var(--scale));letter-spacing:.09em;color:#7E76A8;
+  margin-top:10px;line-height:1.5;
+}
+
+/* signature: the sensor trace */
+.trace{display:block;width:100%;height:120px;margin-top:52px}
+.trace path{
+  fill:none;stroke:url(#traceGrad);stroke-width:1.6;
+  stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:5200;stroke-dashoffset:5200;
+  animation:draw 2.9s cubic-bezier(.32,.72,.3,1) .35s forwards;
+}
+.trace .baseline{stroke:var(--line-dark);stroke-width:1;stroke-dasharray:2 6;animation:none;stroke-dashoffset:0}
+@keyframes draw{to{stroke-dashoffset:0}}
+.trace-label{
+  display:flex;justify-content:space-between;align-items:baseline;
+  font-family:var(--mono);font-size:calc((11.5px) * var(--scale));letter-spacing:.14em;text-transform:uppercase;
+  color:#6E6698;border-top:1px solid var(--line-dark);padding:12px 0 26px;
+}
+.trace-label b{color:var(--gold);font-weight:500}
+
+/* link row */
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 0}
+.links a{
+  font-family:var(--mono);font-size:calc((11.5px) * var(--scale));letter-spacing:.1em;text-transform:uppercase;
+  color:#CFC7EE;text-decoration:none;border:1px solid var(--line-dark);
+  padding:9px 15px;border-radius:2px;transition:.18s;
+}
+.links a:hover,.links a:focus-visible{border-color:var(--gold);color:#fff;background:var(--ink-2)}
+
+/* ---------- metrics ---------- */
+.metrics{background:var(--ink-2);color:#fff;border-top:1px solid var(--line-dark)}
+.metrics .wrap{
+  display:grid;grid-template-columns:repeat(6,1fr);gap:0;
+}
+.metric{padding:30px 22px 32px;border-right:1px solid var(--line-dark)}
+.metric:first-child{padding-left:0}
+.metric:last-child{border-right:0;padding-right:0}
+.metric .n{
+  font-family:var(--mono);font-size:calc((26px) * var(--scale));font-weight:500;color:var(--gold);
+  line-height:1;letter-spacing:-.01em;
+}
+.metric .k{
+  font-size:calc((12.5px) * var(--scale));color:#A79FCE;margin-top:9px;line-height:1.45;
+}
+
+/* ---------- sections ---------- */
+section{padding:96px 0}
+section.tint{background:var(--paper-2)}
+.sec-head{max-width:62ch;margin-bottom:52px}
+.sec-head h2{font-size:calc((clamp(30px,4vw,44px)) * var(--scale));letter-spacing:-.018em;margin-bottom:16px}
+.sec-head p{margin:0;font-size:calc((17.5px) * var(--scale));color:var(--slate-dim)}
+
+/* research domains */
+.domain{
+  display:grid;grid-template-columns:270px 1fr;gap:44px;
+  padding:36px 0;border-top:1px solid var(--line);
+}
+.domain:last-child{border-bottom:1px solid var(--line)}
+.domain h3{font-size:calc((25px) * var(--scale));letter-spacing:-.01em;margin-bottom:10px}
+.domain .dnote{font-size:calc((14.5px) * var(--scale));color:var(--slate-dim);margin:0}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 34px}
+.project h4{font-size:calc((17px) * var(--scale));font-family:var(--sans);font-weight:600;color:var(--ink);margin-bottom:6px}
+.project p{margin:0;font-size:calc((15px) * var(--scale));color:var(--slate);line-height:1.6}
+
+/* patents */
+.patents{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px}
+.patent{padding:26px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:18px;align-items:start}
+.patent h4{font-family:var(--sans);font-weight:600;font-size:calc((16.5px) * var(--scale));color:var(--ink);margin-bottom:7px;line-height:1.4}
+.patent .no{font-family:var(--mono);font-size:calc((12.5px) * var(--scale));color:var(--slate-dim);letter-spacing:.02em}
+.status{
+  font-family:var(--mono);font-size:calc((11px) * var(--scale));letter-spacing:.13em;text-transform:uppercase;
+  padding:4px 9px;border-radius:2px;white-space:nowrap;
+}
+.status.granted{background:var(--indigo);color:#fff}
+.status.filed{background:transparent;color:var(--gold-dim);border:1px solid var(--gold)}
+
+/* translation cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:3px;padding:30px 28px}
+.card .amt{font-family:var(--mono);font-size:calc((23px) * var(--scale));color:var(--indigo);font-weight:500;letter-spacing:-.01em}
+.card h4{font-family:var(--sans);font-weight:600;font-size:calc((17px) * var(--scale));color:var(--ink);margin:14px 0 8px}
+.card p{margin:0;font-size:calc((15px) * var(--scale));color:var(--slate)}
+.card .meta{font-family:var(--mono);font-size:calc((11.5px) * var(--scale));color:var(--slate-dim);margin-top:14px;letter-spacing:.03em}
+
+/* timeline */
+.tl{border-top:1px solid var(--line)}
+.tl-row{
+  display:grid;grid-template-columns:190px 1fr;gap:40px;
+  padding:28px 0;border-bottom:1px solid var(--line);
+}
+.tl-row .yr{font-family:var(--mono);font-size:calc((13px) * var(--scale));color:var(--gold-dim);letter-spacing:.04em;padding-top:3px}
+.tl-row h4{font-family:var(--sans);font-weight:600;font-size:calc((18px) * var(--scale));color:var(--ink);margin-bottom:5px}
+.tl-row p{margin:0;font-size:calc((15.5px) * var(--scale));color:var(--slate-dim)}
+.tl-row.current h4::after{
+  content:"current";font-family:var(--mono);font-size:calc((11px) * var(--scale));letter-spacing:.13em;
+  text-transform:uppercase;color:#fff;background:var(--gold-dim);
+  padding:3px 8px;border-radius:2px;margin-left:12px;vertical-align:2px;
+}
+
+/* two-col lists */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+ul.plain{list-style:none;padding:0;margin:0}
+ul.plain li{
+  padding:13px 0 13px 26px;border-bottom:1px solid var(--line);
+  font-size:calc((15.5px) * var(--scale));position:relative;
+}
+ul.plain li::before{
+  content:"";position:absolute;left:0;top:22px;width:11px;height:1px;background:var(--gold);
+}
+ul.plain li:first-child{border-top:1px solid var(--line)}
+ul.plain li b{color:var(--ink);font-weight:600}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{
+  font-family:var(--mono);font-size:calc((11.5px) * var(--scale));color:var(--slate);
+  background:#fff;border:1px solid var(--line);border-radius:2px;padding:6px 11px;
+}
+
+/* education */
+.edu{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.edu-item{border-top:2px solid var(--indigo);padding-top:18px}
+.edu-item .yr{font-family:var(--mono);font-size:calc((11.5px) * var(--scale));color:var(--gold-dim);letter-spacing:.06em}
+.edu-item h4{font-family:var(--sans);font-weight:600;font-size:calc((16px) * var(--scale));color:var(--ink);margin:9px 0 5px;line-height:1.35}
+.edu-item p{margin:0;font-size:calc((14.5px) * var(--scale));color:var(--slate-dim)}
+
+/* contact */
+.contact{background:var(--ink);color:#C6BFE6;padding:90px 0 70px}
+.contact h2{color:#fff;font-size:calc((clamp(30px,4.4vw,48px)) * var(--scale));letter-spacing:-.02em;margin-bottom:20px}
+.contact p{max-width:52ch;color:#A79FCE;font-size:calc((17px) * var(--scale))}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end}
+.contact a.mail{
+  font-family:var(--mono);font-size:calc((clamp(15px,2.2vw,20px)) * var(--scale));color:var(--gold);
+  text-decoration:none;border-bottom:1px solid rgba(201,162,39,.45);
+  padding-bottom:3px;word-break:break-all;
+}
+.contact a.mail:hover,.contact a.mail:focus-visible{border-bottom-color:var(--gold)}
+.contact .where{font-family:var(--mono);font-size:calc((12.5px) * var(--scale));color:#8079AB;line-height:1.9;margin-top:26px}
+footer{
+  border-top:1px solid var(--line-dark);margin-top:64px;padding-top:22px;
+  font-family:var(--mono);font-size:calc((11px) * var(--scale));letter-spacing:.08em;color:#6E6698;
+  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+}
+
+/* focus + motion */
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .trace path{animation:none;stroke-dashoffset:0}
+}
+
+/* responsive */
+@media (max-width:960px){
+  .metrics .wrap{grid-template-columns:repeat(3,1fr)}
+  .metric{border-right:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark);padding:26px 18px}
+  .metric:nth-child(3n){border-right:0;padding-right:0}
+  .metric:nth-child(3n+1){padding-left:0}
+  .domain{grid-template-columns:1fr;gap:22px}
+  .patents{grid-template-columns:1fr;gap:0}
+  .cards{grid-template-columns:1fr}
+  .duo{grid-template-columns:1fr;gap:44px}
+  .edu{grid-template-columns:repeat(2,1fr)}
+  .contact-grid{grid-template-columns:1fr;gap:36px;align-items:start}
+}
+@media (max-width:720px){
+  body{font-size:calc((16px) * var(--scale))}
+  .wrap{padding:0 22px}
+  section{padding:66px 0}
+  .hero{padding-top:56px}
+  .hero-grid{grid-template-columns:1fr;gap:32px}
+  .portrait{width:132px}
+  .projects{grid-template-columns:1fr}
+  .tl-row{grid-template-columns:1fr;gap:8px}
+  .navlinks{display:none}
+  .edu{grid-template-columns:1fr}
+  .trace{height:86px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="mark" href="#top">S<span>·</span>V<span>·</span>KOLEKAR</a>
+    <div class="navlinks">
+      <a href="#research">Research</a>
+      <a href="#patents">Patents</a>
+      <a href="#translation">Translation</a>
+      <a href="#experience">Experience</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow on-ink">Professor · School of Technology and Research · DPGU Pune</p>
+        <h1>Sucheta V.<br>Kolekar<em>.</em></h1>
+        <p class="lede">I build systems that read signals from the body — pressure under a foot, temperature across a sole, the rhythm of a gait — and turn them into warnings that arrive early enough to matter.</p>
+        <p class="lede-2">Nineteen years across teaching and research, four patents, a commercialised medical device, and the innovation ecosystems that carry student ideas out of the lab.</p>
+        <div class="links">
+          <a href="https://www.scopus.com/authid/detail.uri?authorId=35119211500" target="_blank" rel="noopener">Scopus</a>
+          <a href="https://orcid.org/0000-0003-2642-6088" target="_blank" rel="noopener">ORCID</a>
+          <a href="https://scholar.google.co.in/citations?user=okqYYHUAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+          <a href="https://www.linkedin.com/in/sucheta-kolekar-74920415" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="#contact">Email</a>
+        </div>
+      </div>
+      <div>
+        <img class="portrait" src="data:image/jpeg;base64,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" alt="Dr. Sucheta V. Kolekar" width="215" height="244">
+        <p class="portrait-cap">Ph.D. Adaptive E-Learning<br>MAHE Manipal, 2018</p>
+      </div>
+    </div>
+
+    <svg class="trace" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="traceGrad" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#3D2C7D"/>
+          <stop offset="0.45" stop-color="#7D6BD4"/>
+          <stop offset="1" stop-color="#C9A227"/>
+        </linearGradient>
+      </defs>
+      <path class="baseline" d="M 0 60 L 1200 60"/>
+      <path d="M 0 60.0 L 4 59.1 L 8 55.3 L 12 45.3 L 16 27.4 L 20 15.2 L 24 22.7 L 28 40.6 L 32 54.6 L 36 62.0 L 40 67.9 L 44 71.1 L 48 70.9 L 52 65.3 L 56 57.6 L 60 49.6 L 64 40.3 L 68 34.1 L 72 32.1 L 76 34.7 L 80 41.3 L 84 48.6 L 88 53.9 L 92 58.1 L 96 60.0 L 100 60.8 L 104 61.4 L 108 61.1 L 112 61.3 L 116 60.9 L 120 61.3 L 124 61.2 L 128 61.3 L 132 61.1 L 136 61.2 L 140 61.3 L 144 60.4 L 148 60.2 L 152 60.2 L 156 60.2 L 160 60.4 L 164 60.3 L 168 60.0 L 172 60.0 L 176 58.3 L 180 54.6 L 184 42.4 L 188 24.7 L 192 14.4 L 196 24.2 L 200 43.5 L 204 56.4 L 208 62.7 L 212 68.2 L 216 70.7 L 220 70.3 L 224 65.3 L 228 56.7 L 232 47.8 L 236 40.3 L 240 34.7 L 244 32.9 L 248 35.4 L 252 42.1 L 256 49.8 L 260 55.2 L 264 58.8 L 268 60.6 L 272 60.5 L 276 61.5 L 280 61.2 L 284 61.4 L 288 61.6 L 292 61.0 L 296 61.6 L 300 61.0 L 304 61.4 L 308 61.0 L 312 61.1 L 316 60.8 L 320 59.9 L 324 59.9 L 328 60.2 L 332 59.4 L 336 59.9 L 340 59.5 L 344 58.7 L 348 57.8 L 352 53.5 L 356 39.6 L 360 22.4 L 364 15.2 L 368 26.7 L 372 45.5 L 376 57.6 L 380 64.4 L 384 69.4 L 388 71.5 L 392 70.2 L 396 64.0 L 400 56.0 L 404 47.3 L 408 38.9 L 412 34.2 L 416 33.2 L 420 36.6 L 424 44.0 L 428 51.0 L 432 55.4 L 436 58.6 L 440 60.7 L 444 61.4 L 448 61.0 L 452 60.8 L 456 61.6 L 460 60.8 L 464 60.7 L 468 60.9 L 472 61.0 L 476 61.2 L 480 61.1 L 484 59.9 L 488 60.5 L 492 59.8 L 496 60.0 L 500 59.2 L 504 59.3 L 508 59.4 L 512 59.4 L 516 58.5 L 520 57.8 L 524 51.9 L 528 37.4 L 532 19.5 L 536 15.5 L 540 30.0 L 544 47.2 L 548 59.0 L 552 65.5 L 556 70.0 L 560 72.0 L 564 70.1 L 568 63.7 L 572 55.2 L 576 46.4 L 580 39.2 L 584 34.2 L 588 33.5 L 592 37.7 L 596 44.9 L 600 51.5 L 604 56.5 L 608 59.8 L 612 61.2 L 616 61.6 L 620 60.8 L 624 61.0 L 628 60.7 L 632 61.5 L 636 60.8 L 640 60.8 L 644 60.3 L 648 60.6 L 652 59.7 L 656 60.4 L 660 59.7 L 664 59.3 L 668 59.0 L 672 59.0 L 676 58.9 L 680 58.6 L 684 58.4 L 688 58.7 L 692 56.6 L 696 49.7 L 700 34.4 L 704 18.2 L 708 16.5 L 712 32.2 L 716 49.8 L 720 59.9 L 724 66.2 L 728 70.5 L 732 72.2 L 736 69.8 L 740 62.5 L 744 53.7 L 748 45.2 L 752 38.1 L 756 34.2 L 760 34.3 L 764 39.2 L 768 46.3 L 772 52.3 L 776 57.7 L 780 59.4 L 784 61.2 L 788 61.0 L 792 61.1 L 796 61.3 L 800 60.7 L 804 60.7 L 808 60.4 L 812 59.9 L 816 60.4 L 820 60.5 L 824 60.0 L 828 59.4 L 832 59.7 L 836 59.6 L 840 58.6 L 844 58.8 L 848 58.9 L 852 58.3 L 856 58.9 L 860 58.2 L 864 56.6 L 868 48.6 L 872 31.9 L 876 16.4 L 880 18.1 L 884 35.8 L 888 52.0 L 892 61.5 L 896 67.5 L 900 71.5 L 904 72.2 L 908 68.6 L 912 61.6 L 916 52.8 L 920 45.0 L 924 38.1 L 928 34.1 L 932 35.4 L 936 40.7 L 940 47.4 L 944 53.4 L 948 57.7 L 952 60.0 L 956 60.3 L 960 60.4 L 964 60.9 L 968 61.2 L 972 61.1 L 976 60.0 L 980 60.7 L 984 59.8 L 988 59.7 L 992 59.8 L 996 59.1 L 1000 59.7 L 1004 59.4 L 1008 59.0 L 1012 59.3 L 1016 58.4 L 1020 59.0 L 1024 59.1 L 1028 59.2 L 1032 58.1 L 1036 55.8 L 1040 46.7 L 1044 29.6 L 1048 15.8 L 1052 20.2 L 1056 38.5 L 1060 54.5 L 1064 62.7 L 1068 68.6 L 1072 72.8 L 1076 72.7 L 1080 68.2 L 1084 61.3 L 1088 52.6 L 1092 44.1 L 1096 36.9 L 1100 34.1 L 1104 35.7 L 1108 41.1 L 1112 48.4 L 1116 53.9 L 1120 57.5 L 1124 60.3 L 1128 60.1 L 1132 60.4 L 1136 60.9 L 1140 60.4 L 1144 60.0 L 1148 59.5 L 1152 59.9 L 1156 59.5 L 1160 59.0 L 1164 58.9 L 1168 58.6 L 1172 59.0 L 1176 58.7 L 1180 59.1 L 1184 58.5 L 1188 58.3 L 1192 58.5 L 1196 58.5 L 1200 59.0"/>
+    </svg>
+    <div class="trace-label">
+      <span>Plantar pressure · gait cycle</span>
+      <span><b>Early detection</b> — the research thread</span>
+    </div>
+  </div>
+</header>
+
+<div class="metrics">
+  <div class="wrap">
+    <div class="metric"><div class="n">19</div><div class="k">Years in academia</div></div>
+    <div class="metric"><div class="n">53</div><div class="k">Publications indexed</div></div>
+    <div class="metric"><div class="n">04</div><div class="k">Indian patents</div></div>
+    <div class="metric"><div class="n">&#8377;49.7L</div><div class="k">BIRAC BIG grant</div></div>
+    <div class="metric"><div class="n">03</div><div class="k">Ph.D. scholars guided</div></div>
+    <div class="metric"><div class="n">02</div><div class="k">Deep-tech startups</div></div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">The work</p>
+      <h2>Applied AI, from the sensor to the clinic to the classroom.</h2>
+      <p>My research puts machine learning where a decision actually gets made — a clinician spotting an ulcer before it opens, a student finding the explanation that fits how they learn, a person with limited mobility completing a task without help. Three domains, one method: instrument the problem, model the signal, and build something a non-specialist can use.</p>
+    </div>
+    <div class="duo">
+      <div>
+        <p class="eyebrow">Currently</p>
+        <ul class="plain">
+          <li><b>Professor</b>, School of Technology and Research, Dnyaan Prasad Global University, Pimpri, Pune</li>
+          <li><b>Student innovation and start-up mentor</b> — guiding teams from ideation through to commercialisation</li>
+          <li><b>Career counsellor</b> — Certified Career Analyst (CCA) and psychometric assessment specialist</li>
+          <li><b>Non-Executive Director</b>, Truelens Engineering Pvt. Ltd.</li>
+        </ul>
+      </div>
+      <div>
+        <p class="eyebrow">Open to</p>
+        <ul class="plain">
+          <li>Doctoral supervision in applied AI, health sensing and adaptive learning</li>
+          <li>Clinical and industry collaboration on early-detection systems</li>
+          <li>Building innovation and entrepreneurship ecosystems inside institutions</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="research" class="tint">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Research</p>
+      <h2>Three domains.</h2>
+      <p>Twelve active and completed project lines, grouped by where the intelligence is applied rather than by the technique used.</p>
+    </div>
+
+    <div class="domain">
+      <div>
+        <h3>AI &amp; HealthTech</h3>
+        <p class="dnote">Wearable and sensor-based systems for detecting conditions before symptoms are obvious. The line that produced the patents and the BIRAC grant.</p>
+      </div>
+      <div class="projects">
+        <div class="project"><h4>Smart sole for diabetic foot ulcer prediction</h4><p>A wearable that monitors pressure and temperature to flag ulcer risk early, with real-time alerts that make diabetic care preventive rather than reactive.</p></div>
+        <div class="project"><h4>Thermal profiling for foot complications</h4><p>Temperature-pattern analysis that catches early signs of diabetic foot complications — non-invasive and low-cost by design.</p></div>
+        <div class="project"><h4>Portable gait profiler</h4><p>A sensor system for real-time gait analysis, detecting movement abnormalities to support early diagnosis and continuous monitoring of neurological disorders.</p></div>
+        <div class="project"><h4>Early detection of Alzheimer's disease</h4><p>Machine learning applied to cognitive and behavioural biomarkers, aimed at pre-clinical detection while intervention still changes the outcome.</p></div>
+        <div class="project"><h4>M-Health system for sarcopenia</h4><p>A mobile solution for early detection of muscle degeneration, enabling remote monitoring and preventive care for ageing populations.</p></div>
+      </div>
+    </div>
+
+    <div class="domain">
+      <div>
+        <h3>AI &amp; Intelligent Systems</h3>
+        <p class="dnote">Interfaces that adapt to the person using them — built around accessibility, independence and human–computer interaction.</p>
+      </div>
+      <div class="projects">
+        <div class="project"><h4>Assistive system for physically impaired users</h4><p>Adaptive, context-aware assistance for daily tasks, designed to increase independence rather than supervision.</p></div>
+        <div class="project"><h4>Voice-based navigation for accessibility</h4><p>Speech-driven interfaces for hands-free navigation, improving usability for users with disabilities.</p></div>
+        <div class="project"><h4>University chatbot using advanced NLP</h4><p>Automated handling of academic queries at scale, improving both response accuracy and the reach of student support.</p></div>
+        <div class="project"><h4>Automated hand function tests</h4><p>Interactive systems that capture and evaluate motor activity, bridging clinical rehabilitation with usable digital interfaces.</p></div>
+      </div>
+    </div>
+
+    <div class="domain">
+      <div>
+        <h3>AI &amp; EdTech</h3>
+        <p class="dnote">Where the doctoral work began: learning systems that respond to the individual learner, and the quality machinery around them.</p>
+      </div>
+      <div class="projects">
+        <div class="project"><h4>Adaptive e-learning interface</h4><p>Doctoral research on interfaces that reshape themselves around individual learning styles, improving effectiveness through personalised interaction.</p></div>
+        <div class="project"><h4>Automating outcome-based education</h4><p>Outcome mapping, attainment calculation and continuous quality improvement for engineering institutions — the accreditation workload, handled by software.</p></div>
+        <div class="project"><h4>Mobile learning recommender</h4><p>A recommender system that personalises content by learning style, enabling context-aware learning at any time.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="patents">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Intellectual property</p>
+      <h2>Four Indian patents.</h2>
+      <p>Two granted, two published — all four from the health-sensing line, and one of them already through to a commercialised product.</p>
+    </div>
+    <div class="patents">
+      <div class="patent">
+        <div>
+          <h4>Insole-based diabetic foot ulcer prediction system</h4>
+          <p class="no">2018 · No. 201841008910</p>
+        </div>
+        <span class="status granted">Granted</span>
+      </div>
+      <div class="patent">
+        <div>
+          <h4>Device for detecting foot complications using a plantar temperature profiler</h4>
+          <p class="no">2024 · No. 201841049616</p>
+        </div>
+        <span class="status granted">Granted</span>
+      </div>
+      <div class="patent">
+        <div>
+          <h4>Remote estimation of handgrip strength in a subject</h4>
+          <p class="no">2025 · No. 202541079021</p>
+        </div>
+        <span class="status filed">Published</span>
+      </div>
+      <div class="patent">
+        <div>
+          <h4>System and method for detecting sarcopenia in an individual</h4>
+          <p class="no">2025 · No. 202541097537</p>
+        </div>
+        <span class="status filed">Published</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="translation" class="tint">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Translation</p>
+      <h2>Research that left the lab.</h2>
+      <p>A funded programme that reached commercialisation, and two companies built around the technology.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="amt">&#8377;49.7 Lakhs</div>
+        <h4>BIRAC BIG-07 grant</h4>
+        <p>Sensor-based insole for the diabetic foot — taken from research prototype through to commercialisation.</p>
+        <div class="meta">2015–2019 · Government of India</div>
+      </div>
+      <div class="card">
+        <div class="amt">PetaVista</div>
+        <h4>PetaVista Healthcare Pvt. Ltd.</h4>
+        <p>Health-tech venture founded to carry the BIRAC-funded footcare research into a product.</p>
+        <div class="meta">Former Director · 2016–2020</div>
+      </div>
+      <div class="card">
+        <div class="amt">Truelens</div>
+        <h4>Truelens Engineering Pvt. Ltd.</h4>
+        <p>Ongoing industry engagement, keeping teaching and mentoring anchored in current practice.</p>
+        <div class="meta">Non-Executive Director · 2015–present</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Appointments</p>
+      <h2>Nineteen years, four institutions.</h2>
+    </div>
+    <div class="tl">
+      <div class="tl-row current">
+        <div class="yr">Aug 2026 — present</div>
+        <div>
+          <h4>Professor</h4>
+          <p>School of Technology and Research, Dnyaan Prasad Global University, Pimpri, Pune</p>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="yr">Jan 2026 — Jul 2026</div>
+        <div>
+          <h4>Associate Professor</h4>
+          <p>Symbiosis Institute of Technology, Pune</p>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="yr">Jul 2011 — Dec 2025</div>
+        <div>
+          <h4>Associate Professor</h4>
+          <p>Manipal Institute of Technology, Manipal Academy of Higher Education, Karnataka — including three years as Assistant Director, Innovation &amp; Incubation</p>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="yr">Jan 2007 — Jun 2011</div>
+        <div>
+          <h4>Assistant Professor</h4>
+          <p>Rajarshi Shahu College of Engineering, JSPM, Pune University</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="innovation" class="tint">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Innovation &amp; entrepreneurship</p>
+      <h2>Building the ecosystem, not just the syllabus.</h2>
+      <p>As Assistant Director for Innovation and Incubation at MAHE Manipal, June 2022 to March 2025.</p>
+    </div>
+    <div class="duo">
+      <div>
+        <ul class="plain">
+          <li><b>NIRF Innovation Ranking Coordinator</b> — contributed to MAHE's rise from the 50–100 band to the 11–50 band</li>
+          <li><b>NISP Coordinator</b> — instrumental in drafting the institution's National Innovation and Startup Policy</li>
+          <li><b>Convenor, IIC MAHE</b> and Co-Convenor, IIC MIT — both councils reached a 4-star rating</li>
+          <li><b>Convenor</b>, Manipal Entrepreneurship Summit, the university's flagship innovation event</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="plain">
+          <li><b>Faculty Advisor</b>, E-Cell MIT — leading student-facing entrepreneurial programming</li>
+          <li><b>SPOC</b> for Smart India Hackathon, alongside institutional innovation competitions and hackathons</li>
+          <li><b>Ran the pre-incubation facility</b> — Idea Lab, Makers Space, co-working and rapid prototyping</li>
+          <li><b>Mentored student startups</b> from ideation through to commercialisation, and ATL school programmes alongside</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="teaching">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Teaching</p>
+      <h2>What I teach, and what I build with.</h2>
+    </div>
+    <div class="duo">
+      <div>
+        <p class="eyebrow">Subject areas</p>
+        <div class="chips">
+          <span class="chip">Machine Learning</span><span class="chip">Artificial Intelligence</span>
+          <span class="chip">Natural Language Processing</span><span class="chip">Human–Computer Interaction</span>
+          <span class="chip">Software Engineering</span><span class="chip">Software Project Management</span>
+          <span class="chip">Distributed Systems</span><span class="chip">Decision Intelligence</span>
+          <span class="chip">Graphical Models</span><span class="chip">Design Thinking</span>
+          <span class="chip">Innovation Practices</span><span class="chip">Intellectual Property Rights</span>
+          <span class="chip">Startup Ecosystem</span><span class="chip">Business Models</span>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow">Technical</p>
+        <div class="chips">
+          <span class="chip">Python</span><span class="chip">C / C++</span><span class="chip">Java</span>
+          <span class="chip">R</span><span class="chip">LaTeX</span><span class="chip">NS3</span>
+          <span class="chip">Protégé</span><span class="chip">Arduino</span><span class="chip">Raspberry Pi</span>
+          <span class="chip">UML</span><span class="chip">Oracle</span><span class="chip">MySQL</span>
+          <span class="chip">PostgreSQL</span><span class="chip">Linux</span>
+        </div>
+        <p class="eyebrow" style="margin-top:34px">Certified to train</p>
+        <div class="chips">
+          <span class="chip">Universal Human Values I &amp; II</span>
+          <span class="chip">Creative Problem Solving for Innovation</span>
+          <span class="chip">Innovation &amp; Entrepreneurship</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="tint">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Education</p>
+      <h2>From polytechnic to doctorate.</h2>
+    </div>
+    <div class="edu">
+      <div class="edu-item">
+        <div class="yr">2012 — 2018</div>
+        <h4>Ph.D., Adaptive E-Learning</h4>
+        <p>Manipal Academy of Higher Education</p>
+      </div>
+      <div class="edu-item">
+        <div class="yr">2004 — 2006</div>
+        <h4>M.Tech., Information Technology</h4>
+        <p>Bharati Vidyapeeth, Pune</p>
+      </div>
+      <div class="edu-item">
+        <div class="yr">2001 — 2004</div>
+        <h4>B.E., Information Technology</h4>
+        <p>Pune University</p>
+      </div>
+      <div class="edu-item">
+        <div class="yr">1998 — 2000</div>
+        <h4>Diploma, Computer Engineering</h4>
+        <p>Government Polytechnic, Pune</p>
+      </div>
+    </div>
+
+    <div class="duo" style="margin-top:66px">
+      <div>
+        <p class="eyebrow">Recognition</p>
+        <ul class="plain">
+          <li><b>E-learning Excellence Award</b> — Academic Conferences International, 2017</li>
+          <li><b>Best Mentor Award</b>, Innovation &amp; Entrepreneurship — MAHE Manipal, 2015 and 2025</li>
+        </ul>
+      </div>
+      <div>
+        <p class="eyebrow">Publication record</p>
+        <ul class="plain">
+          <li><b>24 Scopus-indexed journal papers</b> — 9 in Q1, 10 in Q2, 5 in Q3</li>
+          <li><b>11 Web of Science-indexed journal papers</b></li>
+          <li><b>18 international conference papers</b> — IEEE, Springer, Elsevier</li>
+          <li><b>Memberships</b> — ISTE, IEEE, ACM</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <p class="eyebrow on-ink">Get in touch</p>
+        <h2>Collaborations, supervision, and anything with a sensor in it.</h2>
+        <p>If you are working on early detection, assistive technology or adaptive learning — or you want to build an innovation ecosystem inside your institution — I would like to hear about it.</p>
+      </div>
+      <div>
+        <a class="mail" href="mailto:kolekar.sucheta@gmail.com">kolekar.sucheta@gmail.com</a>
+        <div class="where">
+          School of Technology and Research<br>
+          Dnyaan Prasad Global University<br>
+          Pimpri, Pune, Maharashtra, India
+        </div>
+      </div>
+    </div>
+    <footer>
+      <span>&copy; <span id="yr">2026</span> Sucheta V. Kolekar</span>
+      <span>Scopus 35119211500 · Web of Science 001480776900023</span>
+    </footer>
+  </div>
+</section>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
